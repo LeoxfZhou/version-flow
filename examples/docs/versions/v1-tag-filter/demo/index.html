@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待办标签筛选 Demo</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f6f7f9; color: #1f2937; margin: 0; padding: 32px 16px; }
+    .app { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+    h1 { font-size: 20px; margin: 0 0 16px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill { border: 0; border-radius: 999px; padding: 6px 14px; background: #e5e7eb; color: #374151; cursor: pointer; font-size: 13px; }
+    .pill.active { background: #2563eb; color: #fff; }
+    .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .item { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .tags { display: flex; gap: 6px; }
+    .tag { font-size: 12px; background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 999px; }
+    .empty { text-align: center; color: #6b7280; padding: 24px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>待办清单（标签筛选静态 Demo）</h1>
+    <div class="filters" id="filters"></div>
+    <ul class="list" id="list"></ul>
+  </main>
+  <script>
+    const todos = [
+      { title: "写周报", tags: ["工作", "周五"] },
+      { title: "买牛奶", tags: ["生活"] },
+      { title: "整理文档基线", tags: ["工作"] }
+    ];
+    let current = "全部";
+    const allTags = ["全部", "工作", "生活", "周五", "空标签示例"];
+    function render() {
+      const filters = document.getElementById("filters");
+      filters.innerHTML = allTags.map(t => `<button class="pill ${t === current ? "active" : ""}" onclick="selectTag('${t}')">${t}</button>`).join("");
+      const matched = current === "全部" ? todos : todos.filter(i => i.tags.includes(current));
+      const list = document.getElementById("list");
+      list.innerHTML = matched.length
+        ? matched.map(i => `<li class="item"><span>${i.title}</span><div class="tags">${i.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div></li>`).join("")
+        : `<li class="empty">当前标签下暂无待办 <button class="pill" onclick="selectTag('全部')">查看全部</button></li>`;
+    }
+    window.selectTag = (tag) => { current = tag; render(); };
+    render();
+  </script>
+</body>
+</html>

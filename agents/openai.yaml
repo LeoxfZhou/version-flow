@@ -1,0 +1,5 @@
+interface:
+  display_name: "version-flow"
+  short_description: "版本化规划与文档门禁校验，统筹轮子选型、Demo 冻结及验收后基线回写"
+policy:
+  allow_implicit_invocation: true
